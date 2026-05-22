@@ -1,0 +1,29 @@
+#!/bin/bash
+set -e
+cd "${0%/*}" || exit 1
+
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# Mesh both regions
+runApplication -s fluid blockMesh -region fluid
+runApplication -s fluid surfaceFeatureExtract -dict system/fluid/surfaceFeatureExtractDict
+runApplication -s fluid snappyHexMesh -overwrite -region fluid
+runApplication -s fluid changeDictionary -region fluid
+runApplication -s fluid extrudeMesh -region fluid -dict system/fluid/extrudeMeshDict
+
+runApplication -s solid blockMesh -region solid
+runApplication -s solid surfaceFeatureExtract -dict system/solid/surfaceFeatureExtractDict
+runApplication -s solid snappyHexMesh -overwrite -region solid
+runApplication -s solid changeDictionary -region solid
+runApplication -s solid extrudeMesh -region solid -dict system/solid/extrudeMeshDict
+
+# Patch setup
+runApplication -s fluid createPatch -overwrite -region fluid
+runApplication -s solid createPatch -overwrite -region solid
+
+# Decompose
+runApplication -s fluid decomposePar -region fluid -force
+runApplication -s solid decomposePar -region solid -force
+
+# Run coupled solver
+mpirun --oversubscribe -np $(getNumberOfProcessors) multiRegionSolver -parallel 2>&1 | tee log.multiRegionSolver

@@ -1,0 +1,28 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeatureExtractDict;
+}
+
+Cut_Geometry.stl
+{
+    surfaces    ("Cut_Geometry.stl");
+    includedAngle   150;
+    writeObj    yes;
+}
+
+MeshRefinement.stl
+{
+    surfaces    ("MeshRefinement.stl");
+    includedAngle   150;
+    writeObj    yes;
+}
+
+MeshRefinement003.stl
+{
+    surfaces    ("MeshRefinement003.stl");
+    includedAngle   150;
+    writeObj    yes;
+}

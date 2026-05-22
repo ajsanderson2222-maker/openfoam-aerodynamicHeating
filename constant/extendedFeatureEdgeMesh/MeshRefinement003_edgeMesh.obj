@@ -1,0 +1,31 @@
+# Wavefront OBJ file written 2026-05-21T21:47:34
+o MeshRefinement003_edgeMesh
+
+# points : 8
+# lines  : 12
+
+# <points count="8">
+v -0.2 0.1 0
+v -0.2 -0.1 0.1
+v -0.2 0.1 0.1
+v -0.2 -0.1 0
+v 0.2 -0.1 0.1
+v 0.2 0.1 0
+v 0.2 0.1 0.1
+v 0.2 -0.1 0
+# </points>
+
+# <edges count="12">
+l 3 1
+l 2 3
+l 4 2
+l 1 4
+l 6 7
+l 7 5
+l 5 8
+l 8 6
+l 4 8
+l 5 2
+l 6 1
+l 3 7
+# </edges>

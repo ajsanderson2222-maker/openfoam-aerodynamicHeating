@@ -1,0 +1,18 @@
+# OpenFOAM time directories
+[0-9]*/
+[0-9].[0-9]*/
+
+# Parallel decomposition
+processor*/
+
+# Logs
+log.*
+
+# Probe scripts (scratch)
+probe_*.py
+
+# ParaView state
+*.foam.py
+
+# postProcessing (large data)
+postProcessing/
